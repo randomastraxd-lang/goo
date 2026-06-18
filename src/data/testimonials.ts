@@ -1,0 +1,38 @@
+export const testimonials = [
+  {
+    id: "t1",
+    name: "Ankur Saikia",
+    location: "Dhemaji Town",
+    avatar: "AS",
+    rating: 5,
+    text: "Rented a Swift for our family trip to Pasighat. Booking was seamless, and the car was spotless. DS GOO is a game-changer for Dhemaji!",
+    vehicle: "Maruti Suzuki Swift",
+  },
+  {
+    id: "t2",
+    name: "Jyoti Borah",
+    location: "Silapathar",
+    avatar: "JB",
+    rating: 5,
+    text: "Listed my i10 on DS GOO and earned ₹18,000 in two months. The owner dashboard makes everything easy — bookings, earnings, availability.",
+    vehicle: "Hyundai i10 (Owner)",
+  },
+  {
+    id: "t3",
+    name: "Himangshu Pegu",
+    location: "Jonai",
+    avatar: "HP",
+    rating: 5,
+    text: "Took the Thar for an Arunachal border route adventure. Verified owner, transparent pricing, and UPI payment — exactly what we needed locally.",
+    vehicle: "Mahindra Thar",
+  },
+  {
+    id: "t4",
+    name: "Rina Dutta",
+    location: "Gogamukh",
+    avatar: "RD",
+    rating: 4,
+    text: "Booked a Hunter 350 for a weekend ride along the Brahmaputra. Quick confirmation and friendly local support. Highly recommend!",
+    vehicle: "Royal Enfield Hunter 350",
+  },
+];

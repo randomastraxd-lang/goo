@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#f0f7ff"/>
+  <rect x="40" y="80" width="320" height="120" rx="16" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+  <circle cx="120" cy="200" r="28" fill="#bfdbfe" stroke="#60a5fa" stroke-width="2"/>
+  <circle cx="280" cy="200" r="28" fill="#bfdbfe" stroke="#60a5fa" stroke-width="2"/>
+  <path d="M80 140h60l20-40h80l20 40h60" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="260" text-anchor="middle" fill="#64748b" font-family="system-ui,sans-serif" font-size="14">Vehicle photo</text>
+</svg>
