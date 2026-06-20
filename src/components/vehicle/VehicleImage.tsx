@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { resolveVehicleImages } from "@/lib/vehicle-images";
 import type { Vehicle } from "@/types";
 import { cn } from "@/lib/utils";
+
+const PLACEHOLDER = "/vehicles/placeholder.svg";
 
 interface VehicleImageProps {
   vehicle: Pick<Vehicle, "id" | "brand" | "model" | "name" | "images">;
@@ -24,8 +27,9 @@ export function VehicleImage({
   priority,
   sizes,
 }: VehicleImageProps) {
-  const images = resolveVehicleImages(vehicle);
-  const src = images[index] ?? images[0] ?? "/vehicles/placeholder.svg";
+  const resolved = resolveVehicleImages(vehicle);
+  const initialSrc = resolved[index] ?? resolved[0] ?? PLACEHOLDER;
+  const [src, setSrc] = useState(initialSrc);
   const label = alt ?? `${vehicle.name} — photo ${index + 1}`;
 
   if (src.startsWith("data:")) {
@@ -46,7 +50,10 @@ export function VehicleImage({
       className={cn("object-cover", className)}
       priority={priority}
       sizes={sizes ?? "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}
-      unoptimized={src.includes("upload.wikimedia.org") || src.endsWith(".png")}
+      unoptimized={src.endsWith(".png") || src.endsWith(".webp")}
+      onError={() => {
+        if (src !== PLACEHOLDER) setSrc(PLACEHOLDER);
+      }}
     />
   );
 }

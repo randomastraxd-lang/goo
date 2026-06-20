@@ -4,14 +4,7 @@ import { motion } from "framer-motion";
 import { MapPin, Navigation } from "lucide-react";
 import { SectionHeading, ScrollReveal } from "@/components/home/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
-
-const locations = [
-  { name: "Dhemaji Town", x: 52, y: 38, vehicles: 8, tag: "HQ" },
-  { name: "Silapathar", x: 68, y: 55, vehicles: 5, tag: "Hub" },
-  { name: "Jonai", x: 78, y: 72, vehicles: 4, tag: "Border" },
-  { name: "Gogamukh", x: 35, y: 62, vehicles: 3, tag: "Rural" },
-  { name: "Arunachal Routes", x: 88, y: 45, vehicles: 6, tag: "Adventure" },
-];
+import { ASSAM_SERVICE_HUBS } from "@/data/assam-districts";
 
 export function ServiceLocations() {
   return (
@@ -21,7 +14,7 @@ export function ServiceLocations() {
         <SectionHeading
           eyebrow="Service Areas"
           title="Where We Operate"
-          description="Pickup and drop-off across Dhemaji district and frontier routes — your ride is never far away."
+          description="Pickup and drop-off across all 34 districts of Assam — from Guwahati to Dibrugarh, your ride is never far away."
           align="center"
           className="mb-14"
         />
@@ -50,7 +43,7 @@ export function ServiceLocations() {
                 />
               </svg>
 
-              {locations.map((loc, i) => (
+              {ASSAM_SERVICE_HUBS.map((loc, i) => (
                 <motion.div
                   key={loc.name}
                   className="absolute"
@@ -76,14 +69,14 @@ export function ServiceLocations() {
 
               <div className="absolute bottom-4 left-4 rounded-xl border border-white/80 bg-white/80 px-3 py-2 text-xs text-slate-500 backdrop-blur-md">
                 <Navigation className="inline h-3 w-3 mr-1 text-blue-600" />
-                Dhemaji District · Assam
+                All Assam · 34 Districts
               </div>
             </div>
           </ScrollReveal>
 
           {/* Location cards */}
           <div className="space-y-3">
-            {locations.map((loc, i) => (
+            {ASSAM_SERVICE_HUBS.map((loc, i) => (
               <ScrollReveal key={loc.name} delay={i * 0.08}>
                 <GlassCard hover className="flex items-center justify-between gap-4 !p-4">
                   <div className="flex items-center gap-3">

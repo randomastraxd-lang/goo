@@ -41,7 +41,7 @@ export function CTABanner() {
               Ready to Hit the Road?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-blue-100">
-              Join 500+ happy renters across Dhemaji. Book your dream ride in under 2 minutes
+              Join 500+ happy renters across Assam. Book your dream ride in under 2 minutes
               or list your vehicle and start earning today.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">

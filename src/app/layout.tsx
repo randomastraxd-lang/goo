@@ -22,20 +22,20 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DS GOO – Car & Bike Rental | Dhemaji, Assam",
+    default: "DS GOO – Car & Bike Rental | Assam",
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
   keywords: [
-    "car rental Dhemaji",
+    "car rental Assam",
     "bike rental Assam",
     "DS GOO",
-    "vehicle rental Dhemaji",
+    "vehicle rental Assam",
     "self drive cars Assam",
   ],
   openGraph: {
     title: "DS GOO – Car & Bike Rental",
-    description: "Rent Cars & Bikes or Earn by Listing Your Vehicle in Dhemaji, Assam",
+    description: "Rent Cars & Bikes or Earn by Listing Your Vehicle across Assam",
     locale: "en_IN",
     type: "website",
   },

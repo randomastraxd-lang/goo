@@ -2,9 +2,10 @@
 
 import { Search, SlidersHorizontal } from "lucide-react";
 import type { VehicleFilters } from "@/types";
-import { brands, locations } from "@/data/vehicles";
+import { brands } from "@/data/vehicles";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { DistrictSelector } from "@/components/ui/DistrictSelector";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { defaultFilters } from "@/lib/vehicles";
@@ -44,7 +45,6 @@ export function VehicleFiltersPanel({
         options={[
           { value: "all", label: "All Types" },
           { value: "car", label: "Cars" },
-          { value: "bike", label: "Bikes" },
         ]}
       />
 
@@ -81,16 +81,15 @@ export function VehicleFiltersPanel({
         ]}
       />
 
-      <Select
-        label="Location"
+      <DistrictSelector
+        label="District"
         value={filters.location}
-        onChange={(e) => update({ location: e.target.value })}
-        options={locations.map((l) => ({ value: l, label: l }))}
+        onChange={(district) => update({ location: district })}
       />
 
       <div className="space-y-2">
         <label className="block text-sm font-medium text-slate-600">
-          Price Range: ₹{filters.minPrice} – ₹{filters.maxPrice}/day
+          Price Range: ₹{filters.minPrice} – ₹{filters.maxPrice} (24h rate)
         </label>
         <input
           type="range"

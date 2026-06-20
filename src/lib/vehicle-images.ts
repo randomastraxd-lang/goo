@@ -1,5 +1,6 @@
 import {
   getCatalogImages,
+  getCatalogKeyFromFleetId,
   seedVehicleImageKeys,
   vehicleImageCatalog,
 } from "@/data/vehicle-image-catalog";
@@ -11,6 +12,8 @@ const GENERIC_PATTERNS = [
   "photo-1558981403",
 ];
 
+const PLACEHOLDER = "/vehicles/placeholder.svg";
+
 function normalize(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -21,6 +24,10 @@ function isGenericPlaceholder(url: string): boolean {
 
 function isUserUploaded(url: string): boolean {
   return url.startsWith("data:image/") || url.startsWith("blob:");
+}
+
+function isLocalVehicleImage(url: string): boolean {
+  return url.startsWith("/vehicles/") && !url.includes("placeholder");
 }
 
 export function findCatalogKey(
@@ -47,13 +54,25 @@ export function findCatalogKey(
 export function getModelImages(brand: string, model: string, name?: string): string[] {
   const key = findCatalogKey(brand, model, name);
   if (!key) return [];
-  return [...getCatalogImages(key)];
+  return getCatalogImages(key);
 }
 
 export function getSeedVehicleImages(vehicleId: string): string[] {
-  const key = seedVehicleImageKeys[vehicleId];
+  const key = seedVehicleImageKeys[vehicleId] ?? getCatalogKeyFromFleetId(vehicleId);
   if (!key) return [];
-  return [...getCatalogImages(key)];
+  return getCatalogImages(key);
+}
+
+function getCatalogImagesForVehicle(vehicle: {
+  id: string;
+  brand: string;
+  model: string;
+  name: string;
+}): string[] {
+  const fromSeed = getSeedVehicleImages(vehicle.id);
+  if (fromSeed.length > 0) return fromSeed;
+
+  return getModelImages(vehicle.brand, vehicle.model, vehicle.name);
 }
 
 export function resolveVehicleImages(vehicle: {
@@ -63,29 +82,25 @@ export function resolveVehicleImages(vehicle: {
   name: string;
   images: string[];
 }): string[] {
-  const userImages = vehicle.images.filter(
-    (url) =>
-      isUserUploaded(url) ||
-      (!isGenericPlaceholder(url) &&
-        !url.includes("upload.wikimedia.org") &&
-        !url.startsWith("/vehicles/"))
-  );
-
+  const userImages = vehicle.images.filter(isUserUploaded);
   if (userImages.length > 0) return userImages;
 
-  const hasCustomLocal = vehicle.images.some(
-    (url) => url.startsWith("/vehicles/") && !url.includes("placeholder")
+  // Fleet vehicles always use canonical catalog images (ignore stale stored URLs)
+  if (vehicle.id.startsWith("fleet-")) {
+    const catalog = getCatalogImagesForVehicle(vehicle);
+    if (catalog.length > 0) return catalog;
+  }
+
+  const localImages = vehicle.images.filter(isLocalVehicleImage);
+  if (localImages.length > 0) return localImages;
+
+  const catalog = getCatalogImagesForVehicle(vehicle);
+  if (catalog.length > 0) return catalog;
+
+  const cleaned = vehicle.images.filter(
+    (url) => !isGenericPlaceholder(url) && !url.includes("upload.wikimedia.org")
   );
-  if (hasCustomLocal) return vehicle.images;
-
-  const catalogImages =
-    getSeedVehicleImages(vehicle.id) ||
-    getModelImages(vehicle.brand, vehicle.model, vehicle.name);
-
-  if (catalogImages.length > 0) return catalogImages;
-
-  const cleaned = vehicle.images.filter((url) => !isGenericPlaceholder(url));
-  return cleaned.length > 0 ? cleaned : ["/vehicles/placeholder.svg"];
+  return cleaned.length > 0 ? cleaned : [PLACEHOLDER];
 }
 
 export function getPrimaryVehicleImage(vehicle: {
@@ -95,7 +110,7 @@ export function getPrimaryVehicleImage(vehicle: {
   name: string;
   images: string[];
 }): string {
-  return resolveVehicleImages(vehicle)[0];
+  return resolveVehicleImages(vehicle)[0] ?? PLACEHOLDER;
 }
 
 export function withResolvedImages<T extends {

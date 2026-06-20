@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
-import { seedVehicles } from "@/data/vehicles";
+import { seedVehicles } from "@/data/fleet";
 
 const staticRoutes = [
   "",

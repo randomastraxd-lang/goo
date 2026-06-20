@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Star, MapPin, Shield, Fuel, Settings2 } from "lucide-react";
+import { Star, MapPin, Shield, Fuel, Settings2, Users, Building2 } from "lucide-react";
 import type { Vehicle } from "@/types";
 import { formatCurrency } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { VehicleImage } from "@/components/vehicle/VehicleImage";
+import { VehiclePricingTable, VehiclePriceBadge } from "@/components/vehicle/VehiclePricing";
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -32,17 +33,17 @@ export function VehicleCard({ vehicle, index = 0 }: VehicleCardProps) {
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent" />
-            <div className="absolute top-3 left-3 flex gap-2">
-              <Badge variant={vehicle.type === "car" ? "info" : "warning"}>
-                {vehicle.type === "car" ? "Car" : "Bike"}
-              </Badge>
+            <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+              {vehicle.isFleetAsset && (
+                <Badge variant="info" className="gap-1">
+                  <Building2 className="h-3 w-3" />
+                  DS GOO Fleet
+                </Badge>
+              )}
               {vehicle.available && <Badge variant="success">Available</Badge>}
             </div>
             <div className="absolute bottom-3 right-3 rounded-lg bg-white/95 px-2.5 py-1 backdrop-blur-sm">
-              <span className="text-sm font-bold text-blue-600">
-                {formatCurrency(vehicle.pricePerDay)}
-              </span>
-              <span className="text-xs text-slate-500">/day</span>
+              <VehiclePriceBadge vehicle={vehicle} />
             </div>
           </div>
 
@@ -54,6 +55,8 @@ export function VehicleCard({ vehicle, index = 0 }: VehicleCardProps) {
               <p className="text-sm text-slate-500">{vehicle.brand} · {vehicle.year}</p>
             </div>
 
+            <VehiclePricingTable vehicle={vehicle} compact />
+
             <div className="flex flex-wrap gap-2 text-xs text-slate-400">
               <span className="flex items-center gap-1">
                 <Settings2 className="h-3 w-3" />
@@ -63,6 +66,12 @@ export function VehicleCard({ vehicle, index = 0 }: VehicleCardProps) {
                 <Fuel className="h-3 w-3" />
                 {vehicle.fuelType}
               </span>
+              {vehicle.seats && (
+                <span className="flex items-center gap-1">
+                  <Users className="h-3 w-3" />
+                  {vehicle.seats} seats
+                </span>
+              )}
             </div>
 
             <div className="flex items-center justify-between pt-1">
@@ -73,16 +82,17 @@ export function VehicleCard({ vehicle, index = 0 }: VehicleCardProps) {
               <div className="flex items-center gap-1 text-sm">
                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                 <span className="font-medium text-slate-900">{vehicle.rating}</span>
-                <span className="text-slate-400">({vehicle.reviewCount})</span>
               </div>
             </div>
 
             <div className="flex items-center gap-2 border-t border-slate-100 pt-3">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-600">
-                {vehicle.ownerName.charAt(0)}
+                {vehicle.isFleetAsset ? "DS" : vehicle.ownerName.charAt(0)}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-slate-700 truncate">{vehicle.ownerName}</p>
+                <p className="text-sm text-slate-700 truncate">
+                  {vehicle.isFleetAsset ? "DS GOO Official Fleet" : vehicle.ownerName}
+                </p>
               </div>
               {vehicle.ownerVerified && (
                 <Shield className="h-4 w-4 text-blue-600 shrink-0" />

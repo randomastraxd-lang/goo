@@ -18,30 +18,46 @@ import {
   Banknote,
   QrCode,
   CheckCircle2,
+  Building2,
+  Clock,
 } from "lucide-react";
-import type { Vehicle, PaymentMethod } from "@/types";
+import type { Vehicle, PaymentMethod, RentalDuration } from "@/types";
 import { useAuth } from "@/lib/auth";
 import {
   formatCurrency,
   calculateDays,
   formatDate,
 } from "@/lib/utils";
+import {
+  calculateBookingTotal,
+  getDurationLabel,
+  getPriceForDuration,
+} from "@/lib/fleet";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 import { VehicleGallery, VehicleImage } from "@/components/vehicle/VehicleImage";
+import { VehiclePricingTable } from "@/components/vehicle/VehiclePricing";
 
 interface BookingFlowProps {
   vehicle: Vehicle;
 }
 
-const steps = ["Select Dates", "Your Details", "Payment", "Confirmation"];
+const steps = ["Rental Plan", "Your Details", "Payment", "Confirmation"];
+
+const durationOptions: { value: RentalDuration; label: string; desc: string }[] = [
+  { value: "6h", label: "6 Hours", desc: "Half-day trips & errands" },
+  { value: "12h", label: "12 Hours", desc: "Full-day local travel" },
+  { value: "24h", label: "24 Hours", desc: "Overnight & day trips" },
+  { value: "multi", label: "Multiple Days", desc: "Extended journeys" },
+];
 
 export function BookingFlow({ vehicle }: BookingFlowProps) {
   const router = useRouter();
   const { user, createBooking } = useAuth();
   const [step, setStep] = useState(0);
+  const [rentalDuration, setRentalDuration] = useState<RentalDuration>("24h");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [name, setName] = useState(user?.name ?? "");
@@ -52,10 +68,16 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("upi");
   const [bookingCode, setBookingCode] = useState("");
 
-  const totalDays = startDate && endDate ? calculateDays(startDate, endDate) : 0;
-  const totalAmount = totalDays * vehicle.pricePerDay;
-
+  const totalDays =
+    rentalDuration === "multi" && startDate && endDate
+      ? calculateDays(startDate, endDate)
+      : 1;
+  const totalAmount = calculateBookingTotal(vehicle, rentalDuration, totalDays);
   const minDate = new Date().toISOString().split("T")[0];
+
+  const canContinueStep0 =
+    startDate &&
+    (rentalDuration !== "multi" || (endDate && totalDays >= 1));
 
   const handleConfirm = () => {
     if (!user) {
@@ -70,9 +92,10 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
       customerPhone: phone,
       customerEmail: email,
       startDate,
-      endDate,
+      endDate: rentalDuration === "multi" ? endDate : startDate,
+      rentalDuration,
       totalDays,
-      pricePerDay: vehicle.pricePerDay,
+      pricePerDay: vehicle.pricing.hours24,
       totalAmount,
       paymentMethod,
       pickupLocation,
@@ -96,21 +119,15 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
           <div key={s} className="flex items-center gap-2 shrink-0">
             <div
               className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${
-                i <= step
-                  ? "bg-blue-600 text-white"
-                  : "bg-slate-100 text-slate-400"
+                i <= step ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-400"
               }`}
             >
               {i < step ? <Check className="h-4 w-4" /> : i + 1}
             </div>
-            <span
-              className={`text-sm ${i <= step ? "text-slate-900" : "text-slate-400"}`}
-            >
+            <span className={`text-sm ${i <= step ? "text-slate-900" : "text-slate-400"}`}>
               {s}
             </span>
-            {i < steps.length - 1 && (
-              <div className="mx-2 h-px w-8 bg-slate-200" />
-            )}
+            {i < steps.length - 1 && <div className="mx-2 h-px w-8 bg-slate-200" />}
           </div>
         ))}
       </div>
@@ -120,11 +137,36 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
           <GlassCard>
             {step === 0 && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-blue-600" />
-                  Select Rental Dates
+                <h2 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-blue-600" />
+                  Choose Rental Plan
                 </h2>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <p className="text-sm text-slate-500 mb-6">Official DS GOO pricing — select duration and pickup date.</p>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {durationOptions.map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setRentalDuration(opt.value)}
+                      className={`rounded-2xl border p-4 text-left transition-all ${
+                        rentalDuration === opt.value
+                          ? "border-blue-400 bg-blue-50 shadow-md"
+                          : "border-slate-200 bg-white hover:border-blue-200"
+                      }`}
+                    >
+                      <p className="font-semibold text-slate-900">{opt.label}</p>
+                      <p className="text-xs text-slate-500 mt-0.5">{opt.desc}</p>
+                      <p className="mt-2 text-lg font-bold text-blue-600">
+                        {opt.value === "multi"
+                          ? `${formatCurrency(vehicle.pricing.hours24)}/day`
+                          : formatCurrency(getPriceForDuration(vehicle, opt.value))}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   <Input
                     label="Pickup Date"
                     type="date"
@@ -132,17 +174,20 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                   />
-                  <Input
-                    label="Return Date"
-                    type="date"
-                    min={startDate || minDate}
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                  />
+                  {rentalDuration === "multi" && (
+                    <Input
+                      label="Return Date"
+                      type="date"
+                      min={startDate || minDate}
+                      value={endDate}
+                      onChange={(e) => setEndDate(e.target.value)}
+                    />
+                  )}
                 </div>
+
                 <Button
                   className="mt-6 w-full"
-                  disabled={!startDate || !endDate || totalDays < 1}
+                  disabled={!canContinueStep0}
                   onClick={() => setStep(1)}
                 >
                   Continue
@@ -161,7 +206,7 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
                   <div>
                     <label className="block text-sm font-medium text-slate-600 mb-2">Notes (optional)</label>
                     <textarea
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 backdrop-blur-sm focus:border-blue-300 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-blue-300 focus:outline-none"
                       rows={3}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
@@ -185,38 +230,28 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
                   Choose Payment Method
                 </h2>
                 <div className="space-y-3">
-                  <button
-                    onClick={() => setPaymentMethod("upi")}
-                    className={`w-full rounded-2xl border p-4 text-left transition-all ${
-                      paymentMethod === "upi"
-                        ? "border-blue-300 bg-blue-50"
-                        : "border-slate-200 bg-white hover:border-slate-200"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <QrCode className="h-6 w-6 text-blue-600" />
-                      <div>
-                        <p className="font-semibold text-slate-900">UPI QR Code Payment</p>
-                        <p className="text-sm text-slate-500">Scan & pay instantly via GPay, PhonePe, Paytm</p>
+                  {[
+                    { method: "upi" as const, icon: QrCode, title: "UPI QR Code Payment", desc: "Scan & pay via GPay, PhonePe, Paytm" },
+                    { method: "cod" as const, icon: Banknote, title: "Cash on Delivery (COD)", desc: "Pay at pickup in cash" },
+                  ].map(({ method, icon: Icon, title, desc }) => (
+                    <button
+                      key={method}
+                      onClick={() => setPaymentMethod(method)}
+                      className={`w-full rounded-2xl border p-4 text-left transition-all ${
+                        paymentMethod === method
+                          ? "border-blue-300 bg-blue-50"
+                          : "border-slate-200 bg-white hover:border-slate-200"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Icon className="h-6 w-6 text-blue-600" />
+                        <div>
+                          <p className="font-semibold text-slate-900">{title}</p>
+                          <p className="text-sm text-slate-500">{desc}</p>
+                        </div>
                       </div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => setPaymentMethod("cod")}
-                    className={`w-full rounded-2xl border p-4 text-left transition-all ${
-                      paymentMethod === "cod"
-                        ? "border-blue-300 bg-blue-50"
-                        : "border-slate-200 bg-white hover:border-slate-200"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Banknote className="h-6 w-6 text-blue-600" />
-                      <div>
-                        <p className="font-semibold text-slate-900">Cash on Delivery (COD)</p>
-                        <p className="text-sm text-slate-500">Pay at pickup in cash</p>
-                      </div>
-                    </div>
-                  </button>
+                    </button>
+                  ))}
                 </div>
 
                 {paymentMethod === "upi" && (
@@ -239,11 +274,7 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
             )}
 
             {step === 3 && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center py-8"
-              >
+              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-8">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -257,25 +288,20 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
 
                 <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50 p-6">
                   <p className="text-sm text-blue-600">Booking ID</p>
-                  <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tracking-wider">
-                    {bookingCode}
-                  </p>
+                  <p className="mt-1 text-2xl font-bold text-slate-900 font-mono tracking-wider">{bookingCode}</p>
                 </div>
 
                 <div className="mt-6 space-y-2 text-sm text-slate-500 text-left">
                   <p>Vehicle: <span className="text-slate-900">{vehicle.name}</span></p>
-                  <p>Dates: <span className="text-slate-900">{formatDate(startDate)} – {formatDate(endDate)}</span></p>
+                  <p>Plan: <span className="text-slate-900">{getDurationLabel(rentalDuration)}</span></p>
+                  <p>Dates: <span className="text-slate-900">{formatDate(startDate)}{rentalDuration === "multi" ? ` – ${formatDate(endDate)}` : ""}</span></p>
                   <p>Total: <span className="text-blue-600 font-semibold">{formatCurrency(totalAmount)}</span></p>
                   <p>Payment: <span className="text-slate-900">{paymentMethod === "upi" ? "UPI QR" : "Cash on Delivery"}</span></p>
                 </div>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                  <Link href="/dashboard/bookings">
-                    <Button>View My Bookings</Button>
-                  </Link>
-                  <Link href="/marketplace">
-                    <Button variant="secondary">Browse More</Button>
-                  </Link>
+                  <Link href="/dashboard/bookings"><Button>View My Bookings</Button></Link>
+                  <Link href="/marketplace"><Button variant="secondary">Browse More</Button></Link>
                 </div>
               </motion.div>
             )}
@@ -289,10 +315,24 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
             </div>
             <h3 className="font-bold text-slate-900">{vehicle.name}</h3>
             <p className="text-sm text-slate-500">{vehicle.location}</p>
-            {totalDays > 0 && (
+            {vehicle.isFleetAsset && (
+              <Badge variant="info" className="mt-2 gap-1">
+                <Building2 className="h-3 w-3" /> DS GOO Fleet
+              </Badge>
+            )}
+            <VehiclePricingTable
+              vehicle={vehicle}
+              compact={false}
+              highlight={rentalDuration === "multi" ? "24h" : rentalDuration}
+              className="mt-4"
+            />
+            {startDate && (
               <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
                 <div className="flex justify-between text-slate-500">
-                  <span>{formatCurrency(vehicle.pricePerDay)} × {totalDays} days</span>
+                  <span>
+                    {getDurationLabel(rentalDuration)}
+                    {rentalDuration === "multi" ? ` × ${totalDays} days` : ""}
+                  </span>
                   <span className="text-slate-900">{formatCurrency(totalAmount)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-slate-900">
@@ -318,11 +358,13 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
 
         <div>
           <div className="flex flex-wrap gap-2 mb-4">
-            <Badge variant={vehicle.type === "car" ? "info" : "warning"}>
-              {vehicle.type}
-            </Badge>
+            {vehicle.isFleetAsset && (
+              <Badge variant="info" className="gap-1">
+                <Building2 className="h-3 w-3" /> DS GOO Official Fleet
+              </Badge>
+            )}
             {vehicle.available && <Badge variant="success">Available</Badge>}
-            {vehicle.ownerVerified && <Badge variant="success">Verified Owner</Badge>}
+            {vehicle.ownerVerified && <Badge variant="success">Verified</Badge>}
           </div>
 
           <h1 className="font-display text-3xl font-bold text-slate-900">{vehicle.name}</h1>
@@ -340,10 +382,13 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
             </div>
           </div>
 
-          <p className="mt-2 text-3xl font-bold text-blue-600">
-            {formatCurrency(vehicle.pricePerDay)}
-            <span className="text-base font-normal text-slate-500">/day</span>
-          </p>
+          <div className="mt-6">
+            <p className="text-sm font-semibold text-slate-700 mb-3">Official Rental Pricing</p>
+            <VehiclePricingTable vehicle={vehicle} />
+            <p className="mt-2 text-xs text-slate-400">
+              From {formatCurrency(vehicle.pricing.hours6)} for 6 hours · Multi-day at 24h rate
+            </p>
+          </div>
 
           <p className="mt-6 text-slate-600 leading-relaxed">{vehicle.description}</p>
 
@@ -373,22 +418,22 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
           </div>
 
           <div className="mt-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-lg font-bold text-blue-600">
-              {vehicle.ownerName.charAt(0)}
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-sky-500 text-lg font-bold text-white">
+              {vehicle.isFleetAsset ? "DS" : vehicle.ownerName.charAt(0)}
             </div>
             <div>
-              <p className="font-semibold text-slate-900">{vehicle.ownerName}</p>
-              <p className="text-sm text-slate-400">Vehicle Owner</p>
+              <p className="font-semibold text-slate-900">
+                {vehicle.isFleetAsset ? "DS GOO — Company Owned" : vehicle.ownerName}
+              </p>
+              <p className="text-sm text-slate-400">
+                {vehicle.isFleetAsset ? "Official fleet vehicle" : "Vehicle Owner"}
+              </p>
             </div>
             {vehicle.ownerVerified && <Shield className="ml-auto h-5 w-5 text-blue-600" />}
           </div>
 
-          <Button
-            size="lg"
-            className="mt-8 w-full"
-            onClick={() => router.push(`/book/${vehicle.id}`)}
-          >
-            Book Now
+          <Button size="lg" className="mt-8 w-full" onClick={() => router.push(`/book/${vehicle.id}`)}>
+            Book Now — from {formatCurrency(vehicle.pricing.hours6)}
           </Button>
         </div>
       </div>

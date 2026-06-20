@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { SlidersHorizontal } from "lucide-react";
 import { useAuth } from "@/lib/auth";
+import { getFleetVehicles } from "@/lib/fleet";
 import { filterVehicles, defaultFilters } from "@/lib/vehicles";
 import type { VehicleFilters as Filters } from "@/types";
 import { VehicleCard } from "@/components/marketplace/VehicleCard";
@@ -23,13 +24,14 @@ function filtersFromSearchParams(params: URLSearchParams): Filters {
 
 export function MarketplaceContent() {
   const { vehicles } = useAuth();
+  const fleet = getFleetVehicles(vehicles);
   const searchParams = useSearchParams();
   const [filters, setFilters] = useState<Filters>(() =>
     filtersFromSearchParams(searchParams)
   );
   const [showFilters, setShowFilters] = useState(false);
 
-  const filtered = filterVehicles(vehicles, filters);
+  const filtered = filterVehicles(fleet, filters);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-28 md:px-6">
@@ -42,7 +44,7 @@ export function MarketplaceContent() {
           Vehicle Marketplace
         </h1>
         <p className="mt-2 text-slate-500">
-          Browse {vehicles.length} verified cars & bikes across Dhemaji district
+          Browse {fleet.length} official DS GOO fleet cars across Assam
         </p>
       </motion.div>
 

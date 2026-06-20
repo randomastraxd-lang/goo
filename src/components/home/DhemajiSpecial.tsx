@@ -1,44 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Mountain, TreePine, Route } from "lucide-react";
+import { MapPin, Mountain, TreePine, Route, Building2 } from "lucide-react";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 
 const areas = [
   {
-    name: "Dhemaji Town",
-    icon: MapPin,
-    description: "City commutes, hospital visits, and daily errands across the district headquarters.",
-    badge: "HQ",
+    name: "Kamrup Metropolitan",
+    icon: Building2,
+    description: "Guwahati metro commutes, airport transfers, and city exploration across the capital region.",
+    badge: "Metro",
   },
   {
-    name: "Silapathar",
+    name: "Dibrugarh",
     icon: Route,
-    description: "Cross-border connectivity and market trips along the Brahmaputra belt.",
+    description: "Upper Assam connectivity for business travel, tea estate visits, and Brahmaputra belt routes.",
     badge: "Hub",
   },
   {
-    name: "Jonai",
-    icon: Mountain,
-    description: "Gateway to Arunachal — perfect for border route adventures and tribal tourism.",
-    badge: "Border",
+    name: "Jorhat",
+    icon: MapPin,
+    description: "Cultural tourism, Majuli gateway trips, and heritage drives through central Assam.",
+    badge: "Heritage",
   },
   {
-    name: "Gogamukh",
+    name: "Cachar",
     icon: TreePine,
-    description: "Rural tourism, agricultural visits, and scenic drives through lush Assam countryside.",
-    badge: "Rural",
+    description: "Barak Valley travel, Silchar city runs, and scenic drives through southern Assam.",
+    badge: "Barak",
   },
   {
-    name: "Arunachal Border Routes",
+    name: "Dima Hasao",
     icon: Mountain,
-    description: "Off-road capable SUVs and bikes for Pasighat, Along, and frontier exploration.",
-    badge: "Adventure",
+    description: "Hill station adventures, Haflong getaways, and rugged routes for SUVs and bikes.",
+    badge: "Hills",
   },
 ];
 
-export function DhemajiSpecial() {
+export function AssamCoverage() {
   return (
     <section className="py-20 md:py-28 relative overflow-hidden">
       <div
@@ -61,26 +61,26 @@ export function DhemajiSpecial() {
           >
             <div className="mb-4 flex flex-wrap gap-2">
               <Badge variant="success">Assam Verified</Badge>
-              <Badge variant="info">Local Trust</Badge>
-              <Badge>Upper Assam</Badge>
+              <Badge variant="info">Statewide Coverage</Badge>
+              <Badge>34 Districts</Badge>
             </div>
             <h2 className="font-display text-3xl font-bold text-slate-900 md:text-4xl leading-tight">
-              Proudly Serving Dhemaji & Nearby Areas
+              Proudly Serving All of Assam
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
-              From the Brahmaputra plains to Arunachal foothills, DS GOO understands local
-              transportation needs. Whether you&apos;re a tourist exploring tribal heritage,
-              a student heading to college, or a family visiting relatives — we&apos;ve got
-              the right vehicle for every journey.
+              From the Brahmaputra plains to the Barak Valley and hill districts, DS GOO understands
+              transportation needs across the state. Whether you&apos;re a tourist exploring Kaziranga,
+              a student heading to college, or a family visiting relatives — we&apos;ve got the right
+              vehicle for every journey.
             </p>
             <div className="mt-6 flex items-center gap-4 text-sm">
               <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2">
-                <span className="text-2xl font-bold text-blue-600">5+</span>
-                <span className="ml-2 text-slate-500">Service Areas</span>
+                <span className="text-2xl font-bold text-blue-600">34</span>
+                <span className="ml-2 text-slate-500">Districts</span>
               </div>
               <div className="rounded-xl border border-slate-200 bg-white px-4 py-2">
                 <span className="text-2xl font-bold text-slate-900">100%</span>
-                <span className="ml-2 text-slate-500">Local Team</span>
+                <span className="ml-2 text-slate-500">Assam Team</span>
               </div>
             </div>
           </motion.div>
@@ -119,3 +119,6 @@ export function DhemajiSpecial() {
     </section>
   );
 }
+
+/** @deprecated Use AssamCoverage instead */
+export const DhemajiSpecial = AssamCoverage;

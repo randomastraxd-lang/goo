@@ -4,4 +4,4 @@ export const siteUrl =
 
 export const siteName = "DS GOO";
 export const siteDescription =
-  "Dhemaji's trusted car & bike rental marketplace. Rent verified vehicles or earn by listing yours.";
+  "Assam's trusted car & bike rental marketplace. Rent verified vehicles across all districts or earn by listing yours.";

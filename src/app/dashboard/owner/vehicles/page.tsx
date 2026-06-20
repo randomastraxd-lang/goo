@@ -11,6 +11,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { VehicleImage } from "@/components/vehicle/VehicleImage";
+import { VehiclePricingTable } from "@/components/vehicle/VehiclePricing";
 
 export default function OwnerVehiclesPage() {
   const router = useRouter();
@@ -22,7 +23,7 @@ export default function OwnerVehiclesPage() {
 
   if (loading || !user) return null;
 
-  const myVehicles = vehicles.filter((v) => v.ownerId === user.id);
+  const myVehicles = vehicles.filter((v) => v.ownerId === user.id && !v.isFleetAsset);
 
   return (
     <DashboardLayout title="My Vehicles">
@@ -52,7 +53,8 @@ export default function OwnerVehiclesPage() {
                       {v.available ? "Available" : "Unavailable"}
                     </Badge>
                   </div>
-                  <p className="text-sm text-slate-500">{v.location} · {formatCurrency(v.pricePerDay)}/day</p>
+                  <p className="text-sm text-slate-500">{v.location}</p>
+                  <VehiclePricingTable vehicle={v} compact className="mt-2" />
                   <p className="text-sm text-slate-400">{v.rating}★ · {v.reviewCount} reviews</p>
                 </div>
                 <div className="flex gap-2">
@@ -64,7 +66,14 @@ export default function OwnerVehiclesPage() {
                     <Edit className="h-4 w-4" />
                     {v.available ? "Disable" : "Enable"}
                   </Button>
-                  <Button variant="danger" size="sm" onClick={() => deleteVehicle(v.id)}>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    onClick={() => {
+                      const result = deleteVehicle(v.id);
+                      if (!result.success) alert(result.error);
+                    }}
+                  >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 </div>

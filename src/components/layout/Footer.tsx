@@ -32,12 +32,12 @@ export function Footer() {
               </div>
               <div>
                 <span className="text-lg font-bold text-slate-900">DS GOO</span>
-                <span className="block text-xs text-blue-600">Dhemaji, Assam</span>
+                <span className="block text-xs text-blue-600">Assam, India</span>
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-500">
-              Dhemaji&apos;s trusted car & bike rental marketplace. Rent vehicles or earn by
-              listing yours — built for local needs, powered by technology.
+              Assam&apos;s trusted car & bike rental marketplace. Rent vehicles or earn by
+              listing yours — serving all 34 districts, powered by technology.
             </p>
             <div className="flex gap-3">
               {[Share2, Globe, MessageCircle].map((Icon, i) => (
@@ -96,7 +96,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-slate-500">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-                Station Road, Dhemaji, Assam 787057
+                Dhemaji, Assam 787057 · Serving All Assam
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-blue-600" />
@@ -131,8 +131,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 md:flex-row">
           <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} DS GOO – Car & Bike Rental. Proudly serving Dhemaji &
-            Assam.
+            © {new Date().getFullYear()} DS GOO – Car & Bike Rental. Proudly serving all of Assam.
           </p>
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />

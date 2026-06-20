@@ -2,7 +2,7 @@ export const faqs = [
   {
     question: "How does booking work on DS GOO?",
     answer:
-      "Browse vehicles on our marketplace, select your dates, enter your details, and choose a payment method. You'll receive instant confirmation with a unique booking ID. Pick up your vehicle from the owner's location in Dhemaji or nearby areas.",
+      "Browse vehicles on our marketplace, select your dates, enter your details, and choose a payment method. You'll receive instant confirmation with a unique booking ID. Pick up your vehicle from the owner's location anywhere across Assam.",
   },
   {
     question: "What payment methods are accepted?",

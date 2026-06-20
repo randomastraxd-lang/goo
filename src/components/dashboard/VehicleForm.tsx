@@ -6,10 +6,11 @@ import { Upload, X, ImageIcon } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { getModelImages } from "@/lib/vehicle-images";
 import type { VehicleType, Transmission, FuelType } from "@/types";
-import { brands, locations } from "@/data/vehicles";
+import { brands } from "@/data/vehicles";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { DistrictSelector } from "@/components/ui/DistrictSelector";
 import { GlassCard } from "@/components/ui/GlassCard";
 
 export function VehicleForm() {
@@ -24,8 +25,10 @@ export function VehicleForm() {
   const [transmission, setTransmission] = useState<Transmission>("manual");
   const [fuelType, setFuelType] = useState<FuelType>("petrol");
   const [seats, setSeats] = useState("5");
-  const [pricePerDay, setPricePerDay] = useState("");
-  const [location, setLocation] = useState("Dhemaji Town");
+  const [price6, setPrice6] = useState("");
+  const [price12, setPrice12] = useState("");
+  const [price24, setPrice24] = useState("");
+  const [location, setLocation] = useState("Dhemaji");
   const [description, setDescription] = useState("");
   const [features, setFeatures] = useState("");
   const [images, setImages] = useState<string[]>([]);
@@ -59,6 +62,7 @@ export function VehicleForm() {
         ? images
         : getModelImages(brand, model, displayName);
 
+    const hours24 = Number(price24);
     addVehicle({
       name: displayName,
       brand,
@@ -68,7 +72,12 @@ export function VehicleForm() {
       transmission,
       fuelType,
       seats: type === "car" ? Number(seats) : undefined,
-      pricePerDay: Number(pricePerDay),
+      pricing: {
+        hours6: Number(price6),
+        hours12: Number(price12),
+        hours24,
+      },
+      pricePerDay: hours24,
       location,
       images: finalImages,
       description,
@@ -113,10 +122,7 @@ export function VehicleForm() {
           label="Vehicle Type"
           value={type}
           onChange={(e) => setType(e.target.value as VehicleType)}
-          options={[
-            { value: "car", label: "Car" },
-            { value: "bike", label: "Bike" },
-          ]}
+          options={[{ value: "car", label: "Car" }]}
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -127,7 +133,7 @@ export function VehicleForm() {
             onChange={(e) => setBrand(e.target.value)}
             options={brands.filter((b) => b !== "All Brands").map((b) => ({ value: b, label: b }))}
           />
-          <Input label="Model" value={model} onChange={(e) => setModel(e.target.value)} placeholder="e.g. Swift, Thar, Hunter 350" required />
+          <Input label="Model" value={model} onChange={(e) => setModel(e.target.value)} placeholder="e.g. Swift, Thar" required />
           <Input label="Year" type="number" value={year} onChange={(e) => setYear(e.target.value)} required />
           <Select
             label="Transmission"
@@ -152,12 +158,14 @@ export function VehicleForm() {
           {type === "car" && (
             <Input label="Seats" type="number" value={seats} onChange={(e) => setSeats(e.target.value)} />
           )}
-          <Input label="Price per Day (₹)" type="number" value={pricePerDay} onChange={(e) => setPricePerDay(e.target.value)} required />
-          <Select
-            label="Location"
+          <Input label="6 Hours (₹)" type="number" value={price6} onChange={(e) => setPrice6(e.target.value)} required />
+          <Input label="12 Hours (₹)" type="number" value={price12} onChange={(e) => setPrice12(e.target.value)} required />
+          <Input label="24 Hours (₹)" type="number" value={price24} onChange={(e) => setPrice24(e.target.value)} required />
+          <DistrictSelector
+            label="District"
             value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            options={locations.filter((l) => l !== "All Locations").map((l) => ({ value: l, label: l }))}
+            onChange={setLocation}
+            showAllOption={false}
           />
         </div>
 
@@ -209,11 +217,6 @@ export function VehicleForm() {
                 >
                   <X className="h-3 w-3 text-white" />
                 </button>
-                {i === 0 && (
-                  <span className="absolute bottom-0 left-0 right-0 bg-blue-600/90 py-0.5 text-center text-[10px] text-white">
-                    Cover
-                  </span>
-                )}
               </div>
             ))}
             {images.length < 5 && (
@@ -227,16 +230,10 @@ export function VehicleForm() {
               </button>
             )}
           </div>
-          {!userUploaded && images.length > 0 && (
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
-              <ImageIcon className="h-3.5 w-3.5" />
-              Showing verified {brand} {model} photos. Upload yours to replace.
-            </p>
-          )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-slate-600 mb-2">Availability Calendar — Block Dates</label>
+          <label className="block text-sm font-medium text-slate-600 mb-2">Block Dates</label>
           <div className="flex gap-2">
             <Input type="date" value={blockDate} onChange={(e) => setBlockDate(e.target.value)} />
             <Button type="button" variant="secondary" onClick={addBlockedDate}>Block</Button>

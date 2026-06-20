@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { getHeroImageForModel } from "@/data/vehicle-image-catalog";
 import { HeroBookingForm } from "@/components/home/HeroBookingForm";
+import { HeroVehicleShowcase } from "@/components/home/HeroVehicleShowcase";
 
 const trustPoints = [
   "Verified vehicle owners",
@@ -35,8 +36,8 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Left: Copy */}
+        <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Left: Copy + Showcase */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -45,7 +46,7 @@ export function Hero() {
               className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/70 px-4 py-2 text-sm font-medium text-blue-700 shadow-sm backdrop-blur-md"
             >
               <Sparkles className="h-4 w-4 text-blue-500" />
-              Premium Rentals · Dhemaji, Assam
+              Premium Rentals · All Assam
               <span className="flex items-center gap-0.5 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-700">
                 <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                 4.8
@@ -71,17 +72,19 @@ export function Hero() {
                 />
               </span>
               <br />
-              in Dhemaji
+              Across Assam
             </motion.h1>
+
+            <HeroVehicleShowcase />
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mt-6 max-w-lg text-lg text-slate-600 leading-relaxed"
+              className="mt-8 max-w-lg text-lg text-slate-600 leading-relaxed"
             >
-              Luxury car & bike rentals at your fingertips. Book verified vehicles,
-              explore Upper Assam, or earn by listing yours on Northeast&apos;s
+              Luxury car & bike rentals at your fingertips. Book verified vehicles across
+              all 34 districts of Assam, or earn by listing yours on the Northeast&apos;s
               fastest-growing rental platform.
             </motion.p>
 
@@ -126,8 +129,8 @@ export function Hero() {
             >
               {[
                 { value: "500+", label: "Happy Rentals" },
-                { value: "12+", label: "Premium Vehicles" },
-                { value: "5", label: "Service Areas" },
+                { value: "11", label: "Premium Vehicles" },
+                { value: "34", label: "Districts Covered" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="text-2xl font-bold text-slate-900">{stat.value}</p>
@@ -142,7 +145,7 @@ export function Hero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="relative lg:sticky lg:top-28"
           >
             <div className="relative z-10">
               <HeroBookingForm />
@@ -166,7 +169,7 @@ export function Hero() {
               </div>
               <div className="p-3">
                 <p className="text-xs font-semibold text-slate-900">Mahindra Thar</p>
-                <p className="text-xs text-blue-600 font-medium">₹4,000/day</p>
+                <p className="text-xs text-blue-600 font-medium">from ₹1,999 / 6h</p>
               </div>
             </motion.div>
 

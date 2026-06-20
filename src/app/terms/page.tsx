@@ -16,7 +16,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-semibold text-slate-900">1. Acceptance of Terms</h2>
             <p className="mt-2">
               By using DS GOO&apos;s platform, you agree to these terms. DS GOO acts as a
-              marketplace connecting vehicle owners and renters in Dhemaji, Assam.
+              marketplace connecting vehicle owners and renters across Assam.
             </p>
           </section>
           <section>

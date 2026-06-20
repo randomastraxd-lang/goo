@@ -9,7 +9,7 @@ const steps = [
     icon: Search,
     step: "01",
     title: "Choose Your Ride",
-    description: "Browse verified cars & bikes. Filter by type, price, brand, and location across Dhemaji.",
+    description: "Browse verified cars & bikes. Filter by type, price, brand, and district across Assam.",
   },
   {
     icon: Calendar,

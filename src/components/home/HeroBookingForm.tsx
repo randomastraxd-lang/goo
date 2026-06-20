@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { Calendar, MapPin, Car, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
-import { locations } from "@/data/vehicles";
+import { DistrictSelector } from "@/components/ui/DistrictSelector";
 
 export function HeroBookingForm() {
   const router = useRouter();
   const [type, setType] = useState<"car" | "bike" | "all">("all");
-  const [pickup, setPickup] = useState("Dhemaji Town");
+  const [pickup, setPickup] = useState("Dhemaji");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
@@ -20,7 +20,7 @@ export function HeroBookingForm() {
     e.preventDefault();
     const params = new URLSearchParams();
     if (type !== "all") params.set("type", type);
-    if (pickup && pickup !== "All Locations") params.set("location", pickup);
+    if (pickup) params.set("location", pickup);
     router.push(`/marketplace${params.toString() ? `?${params}` : ""}`);
   };
 
@@ -50,11 +50,11 @@ export function HeroBookingForm() {
             { value: "bike", label: "Bikes" },
           ]}
         />
-        <Select
-          label="Pickup Location"
+        <DistrictSelector
+          label="Pickup District"
           value={pickup}
-          onChange={(e) => setPickup(e.target.value)}
-          options={locations.filter((l) => l !== "All Locations").map((l) => ({ value: l, label: l }))}
+          onChange={setPickup}
+          showAllOption={false}
         />
         <div className="space-y-2">
           <label className="flex items-center gap-1.5 text-sm font-medium text-slate-600">
@@ -91,7 +91,7 @@ export function HeroBookingForm() {
 
       <p className="mt-3 flex items-center justify-center gap-1 text-xs text-slate-400">
         <MapPin className="h-3 w-3" />
-        Serving Dhemaji, Silapathar, Jonai & Gogamukh
+        Serving all 34 districts across Assam
       </p>
     </form>
   );

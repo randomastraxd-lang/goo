@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/home/SectionHeading";
 const stats = [
   { icon: Car, value: 500, suffix: "+", label: "Successful Rentals" },
   { icon: Users, value: 120, suffix: "+", label: "Vehicle Owners" },
-  { icon: MapPin, value: 5, suffix: "", label: "Service Locations" },
+  { icon: MapPin, value: 34, suffix: "", label: "Districts Covered" },
   { icon: Star, value: 4.8, suffix: "★", label: "Average Rating", decimal: true },
 ];
 
@@ -60,8 +60,8 @@ export function StatsCounter() {
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="By The Numbers"
-          title="Trusted Across Upper Assam"
-          description="Real impact, real numbers — growing every day with Dhemaji's community."
+          title="Trusted Across Assam"
+          description="Real impact, real numbers — growing every day with communities statewide."
           align="center"
           className="mb-12 [&_h2]:text-white [&_p]:text-blue-100 [&_span]:border-white/20 [&_span]:bg-white/10 [&_span]:text-blue-100"
         />

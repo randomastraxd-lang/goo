@@ -10,9 +10,9 @@ import {
 } from "react";
 import type { Booking, User, UserRole, Vehicle } from "@/types";
 import { generateBookingCode, generateId } from "@/lib/utils";
-import { seedVehicles } from "@/data/vehicles";
 import { storage, DATA_VERSION } from "@/lib/storage";
 import { getModelImages, withResolvedImages } from "@/lib/vehicle-images";
+import { syncFleetVehicles, isFleetVehicle } from "@/lib/fleet";
 
 interface AuthContextValue {
   user: User | null;
@@ -28,9 +28,11 @@ interface AuthContextValue {
     role: UserRole;
   }) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
-  addVehicle: (vehicle: Omit<Vehicle, "id" | "createdAt" | "ownerId" | "ownerName" | "ownerVerified">) => void;
+  addVehicle: (vehicle: Omit<Vehicle, "id" | "createdAt" | "ownerId" | "ownerName" | "ownerVerified" | "fleetSlug" | "isFleetAsset">) => void;
   updateVehicle: (id: string, updates: Partial<Vehicle>) => void;
-  deleteVehicle: (id: string) => void;
+  deleteVehicle: (id: string) => { success: boolean; error?: string };
+  updateFleetVehicle: (id: string, updates: Partial<Pick<Vehicle, "available" | "unavailableDates">>) => void;
+  syncFleet: () => void;
   createBooking: (booking: Omit<Booking, "id" | "bookingCode" | "createdAt" | "status">) => Booking;
   updateBookingStatus: (id: string, status: Booking["status"]) => void;
   refreshData: () => void;
@@ -71,26 +73,31 @@ const seedUsers: User[] = [
   },
 ];
 
-function migrateVehiclesIfNeeded() {
+function persistVehicles(vehicles: Vehicle[]) {
+  const synced = syncFleetVehicles(vehicles);
+  storage.setVehicles(synced);
+  return synced.map((v) => withResolvedImages(v));
+}
+
+function migrateIfNeeded() {
   if (storage.getDataVersion() >= DATA_VERSION) return;
 
   const existing = storage.getVehicles();
-  const userListed = existing.filter((v) => !v.id.startsWith("v-"));
-  const merged = [...seedVehicles.map((v) => withResolvedImages(v)), ...userListed.map((v) => withResolvedImages(v))];
-  storage.setVehicles(merged);
+  const synced = syncFleetVehicles(existing);
+  storage.setVehicles(synced);
   storage.setDataVersion(DATA_VERSION);
 }
 
 function initializeStorage() {
   if (!storage.isInitialized()) {
     storage.setUsers(seedUsers);
-    storage.setVehicles(seedVehicles.map((v) => withResolvedImages(v)));
+    storage.setVehicles(syncFleetVehicles([]));
     storage.setBookings([]);
     storage.setInitialized();
     storage.setDataVersion(DATA_VERSION);
     return;
   }
-  migrateVehiclesIfNeeded();
+  migrateIfNeeded();
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -101,7 +108,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshData = useCallback(() => {
     initializeStorage();
-    setVehicles(storage.getVehicles().map((v) => withResolvedImages(v)));
+    const synced = persistVehicles(storage.getVehicles());
+    setVehicles(synced);
     setBookings(storage.getBookings());
     const sessionId = storage.getSession();
     if (sessionId) {
@@ -161,38 +169,78 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addVehicle = useCallback(
-    (vehicle: Omit<Vehicle, "id" | "createdAt" | "ownerId" | "ownerName" | "ownerVerified">) => {
+    (
+      vehicle: Omit<
+        Vehicle,
+        "id" | "createdAt" | "ownerId" | "ownerName" | "ownerVerified" | "fleetSlug" | "isFleetAsset"
+      >
+    ) => {
       if (!user) return;
+      const dayRate = vehicle.pricing?.hours24 ?? vehicle.pricePerDay;
       const newVehicle: Vehicle = {
         ...vehicle,
         id: generateId(),
+        fleetSlug: `user-${generateId()}`,
         ownerId: user.id,
         ownerName: user.name,
         ownerVerified: user.verified,
+        isFleetAsset: false,
+        pricing: vehicle.pricing ?? {
+          hours6: Math.round(dayRate * 0.45),
+          hours12: Math.round(dayRate * 0.65),
+          hours24: dayRate,
+        },
+        pricePerDay: dayRate,
         images:
           vehicle.images.length > 0
             ? vehicle.images
             : getModelImages(vehicle.brand, vehicle.model, vehicle.name),
         createdAt: new Date().toISOString(),
       };
-      const resolved = withResolvedImages(newVehicle);
-      const updated = [...storage.getVehicles(), resolved];
-      storage.setVehicles(updated);
-      setVehicles(updated.map((v) => withResolvedImages(v)));
+      const updated = persistVehicles([...storage.getVehicles(), newVehicle]);
+      setVehicles(updated);
     },
     [user]
   );
 
   const updateVehicle = useCallback((id: string, updates: Partial<Vehicle>) => {
-    const updated = storage.getVehicles().map((v) => (v.id === id ? withResolvedImages({ ...v, ...updates }) : v));
-    storage.setVehicles(updated);
-    setVehicles(updated.map((v) => withResolvedImages(v)));
+    const target = storage.getVehicles().find((v) => v.id === id);
+    if (target && isFleetVehicle(target)) {
+      return;
+    }
+    const updated = storage
+      .getVehicles()
+      .map((v) => (v.id === id ? withResolvedImages({ ...v, ...updates }) : v));
+    const synced = persistVehicles(updated);
+    setVehicles(synced);
+  }, []);
+
+  const updateFleetVehicle = useCallback(
+    (id: string, updates: Partial<Pick<Vehicle, "available" | "unavailableDates">>) => {
+      const updated = storage.getVehicles().map((v) => {
+        if (v.id !== id || !v.isFleetAsset) return v;
+        return { ...v, ...updates };
+      });
+      storage.setVehicles(updated);
+      setVehicles(updated.map((v) => withResolvedImages(v)));
+    },
+    []
+  );
+
+  const syncFleet = useCallback(() => {
+    const synced = persistVehicles(storage.getVehicles());
+    setVehicles(synced);
   }, []);
 
   const deleteVehicle = useCallback((id: string) => {
+    const target = storage.getVehicles().find((v) => v.id === id);
+    if (target && isFleetVehicle(target)) {
+      return { success: false, error: "DS GOO fleet vehicles cannot be deleted." };
+    }
     const updated = storage.getVehicles().filter((v) => v.id !== id);
-    storage.setVehicles(updated);
-    setVehicles(updated.map((v) => withResolvedImages(v)));
+    const synced = persistVehicles(updated);
+    setVehicles(synced);
+    return { success: true };
   }, []);
 
   const createBooking = useCallback(
@@ -230,6 +278,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       addVehicle,
       updateVehicle,
       deleteVehicle,
+      updateFleetVehicle,
+      syncFleet,
       createBooking,
       updateBookingStatus,
       refreshData,
@@ -245,6 +295,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       addVehicle,
       updateVehicle,
       deleteVehicle,
+      updateFleetVehicle,
+      syncFleet,
       createBooking,
       updateBookingStatus,
       refreshData,

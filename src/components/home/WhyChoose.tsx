@@ -34,7 +34,7 @@ const features = [
   {
     icon: Headphones,
     title: "Local Support",
-    description: "Dhemaji-based team available on WhatsApp and phone 24/7.",
+    description: "Assam-based team available on WhatsApp and phone 24/7.",
     highlight: "24/7",
   },
   {
@@ -58,8 +58,8 @@ export function WhyChoose() {
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           eyebrow="Why DS GOO"
-          title="Built for Dhemaji, Designed for You"
-          description="The premium rental experience Upper Assam deserves — local trust with modern technology."
+          title="Built for Assam, Designed for You"
+          description="The premium rental experience Northeast India deserves — statewide coverage with modern technology."
           align="center"
           className="mb-14"
         />

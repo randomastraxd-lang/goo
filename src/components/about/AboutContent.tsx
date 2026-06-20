@@ -25,14 +25,14 @@ import { SectionHeading, ScrollReveal } from "@/components/home/SectionHeading";
 import { getHeroImageForModel } from "@/data/vehicle-image-catalog";
 
 const timeline = [
-  { year: "2023", title: "The Idea", description: "Founded in Dhemaji with a vision to solve local transportation gaps." },
-  { year: "2024", title: "Platform Launch", description: "DS GOO marketplace goes live with 12 verified vehicles and 5 service areas." },
-  { year: "2024", title: "500+ Rentals", description: "Crossed 500 successful rentals across Dhemaji, Silapathar, and Jonai." },
-  { year: "2025", title: "Expanding Horizons", description: "Growing owner network and preparing expansion across Upper Assam." },
+  { year: "2023", title: "The Idea", description: "Founded in Dhemaji with a vision to solve transportation gaps across Assam." },
+  { year: "2024", title: "Platform Launch", description: "DS GOO marketplace goes live with verified vehicles across Upper Assam." },
+  { year: "2024", title: "500+ Rentals", description: "Crossed 500 successful rentals across multiple Assam districts." },
+  { year: "2025", title: "Statewide Expansion", description: "Expanded coverage to all 34 districts of Assam with growing owner network." },
 ];
 
 const team = [
-  { name: "Rajen Pegu", role: "Founder & CEO", avatar: "RP", bio: "Dhemaji native passionate about local entrepreneurship and mobility." },
+  { name: "Rajen Pegu", role: "Founder & CEO", avatar: "RP", bio: "Assam native passionate about local entrepreneurship and statewide mobility." },
   { name: "Priya Borah", role: "Operations Head", avatar: "PB", bio: "Manages fleet quality, owner onboarding, and customer experience." },
   { name: "Ankur Saikia", role: "Tech Lead", avatar: "AS", bio: "Built the platform to bring modern booking to Northeast India." },
   { name: "Meena Dutta", role: "Customer Success", avatar: "MD", bio: "24/7 support champion ensuring every rental is smooth." },
@@ -42,19 +42,19 @@ const achievements = [
   { value: "500+", label: "Successful Rentals" },
   { value: "120+", label: "Vehicle Owners" },
   { value: "4.8★", label: "Average Rating" },
-  { value: "5", label: "Service Areas" },
+  { value: "34", label: "Districts Covered" },
 ];
 
 const trustFeatures = [
   { icon: BadgeCheck, title: "Verified Listings", desc: "RC, insurance & fitness documents checked for every vehicle." },
   { icon: FileCheck, title: "Owner KYC", desc: "Aadhaar and address proof verification before listing approval." },
   { icon: Lock, title: "Secure Payments", desc: "UPI QR codes and COD with digital receipts for every transaction." },
-  { icon: Headphones, title: "24/7 Support", desc: "WhatsApp and phone support from our Dhemaji-based team." },
+  { icon: Headphones, title: "24/7 Support", desc: "WhatsApp and phone support from our Assam-based team." },
 ];
 
 const partners = [
   "Assam Tourism",
-  "Dhemaji District Admin",
+  "District Transport Offices",
   "Local Auto Association",
   "Northeast Mobility Hub",
   "Digital India Initiative",
@@ -87,14 +87,14 @@ export function AboutContent() {
               About DS GOO
             </span>
             <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
-              Driving Change in{" "}
+              Driving Change Across{" "}
               <span className="bg-gradient-to-r from-blue-600 to-sky-400 bg-clip-text text-transparent">
-                Upper Assam
+                Assam
               </span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 leading-relaxed">
-              DS GOO is Dhemaji&apos;s first technology-driven car and bike rental marketplace,
-              connecting vehicle owners with renters across the Brahmaputra valley and beyond.
+              DS GOO is Assam&apos;s technology-driven car and bike rental marketplace,
+              connecting vehicle owners with renters across all 34 districts of the state.
             </p>
           </motion.div>
         </div>
@@ -107,7 +107,7 @@ export function AboutContent() {
             <ScrollReveal>
               <SectionHeading
                 eyebrow="Our Story"
-                title="Born in Dhemaji, Built for the Northeast"
+                title="Born in Assam, Built for the Northeast"
                 description="We saw families struggling to find reliable transport for hospital visits, students commuting to college, and tourists exploring tribal heritage. DS GOO was born to bridge that gap."
               />
               <p className="mt-6 text-slate-600 leading-relaxed">
@@ -122,8 +122,8 @@ export function AboutContent() {
                   <Target className="h-8 w-8 text-blue-200" />
                   <h3 className="mt-4 text-lg font-bold">Our Mission</h3>
                   <p className="mt-2 text-sm text-blue-100 leading-relaxed">
-                    Empower Dhemaji residents to earn from idle vehicles while providing affordable,
-                    verified transportation for every journey.
+                    Empower Assam residents to earn from idle vehicles while providing affordable,
+                    verified transportation for every journey across the state.
                   </p>
                 </GlassCard>
                 <GlassCard>
@@ -131,7 +131,7 @@ export function AboutContent() {
                   <h3 className="mt-4 text-lg font-bold text-slate-900">Our Vision</h3>
                   <p className="mt-2 text-sm text-slate-500 leading-relaxed">
                     Become Northeast India&apos;s most trusted peer-to-peer vehicle rental platform,
-                    starting from Dhemaji and expanding across Assam.
+                    serving all of Assam with local trust and modern technology.
                   </p>
                 </GlassCard>
               </div>
@@ -179,7 +179,7 @@ export function AboutContent() {
           <SectionHeading
             eyebrow="Our Team"
             title="The People Behind DS GOO"
-            description="A passionate local team dedicated to transforming mobility in Upper Assam."
+            description="A passionate team dedicated to transforming mobility across Assam."
             align="center"
             className="mb-14"
           />
@@ -263,7 +263,7 @@ export function AboutContent() {
           <SectionHeading
             eyebrow="Gallery"
             title="Our Fleet in Action"
-            description="Premium cars and bikes ready for your next Dhemaji adventure."
+            description="Premium cars and bikes ready for your next Assam adventure."
             align="center"
             className="mb-14"
           />
@@ -327,7 +327,7 @@ export function AboutContent() {
             <GlassCard padding="lg">
               <div className="space-y-5">
                 {[
-                  { icon: MapPin, text: "Station Road, Dhemaji, Assam 787057" },
+                  { icon: MapPin, text: "Dhemaji, Assam 787057 · Serving All Assam" },
                   { icon: Phone, text: "+91 98765 43210", href: "tel:+919876543210" },
                   { icon: Mail, text: "hello@dsgoo.in", href: "mailto:hello@dsgoo.in" },
                   { icon: Clock, text: "24/7 Support via WhatsApp & Phone" },

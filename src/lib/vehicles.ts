@@ -1,7 +1,34 @@
-import type { Vehicle, VehicleFilters } from "@/types";
+import type { Vehicle, VehicleFilters, VehiclePricing } from "@/types";
+
+/** Backfill tiered pricing for legacy vehicles that only stored pricePerDay */
+export function normalizeVehiclePricing(vehicle: Vehicle): Vehicle {
+  const hasPricing =
+    vehicle.pricing &&
+    typeof vehicle.pricing.hours6 === "number" &&
+    typeof vehicle.pricing.hours12 === "number" &&
+    typeof vehicle.pricing.hours24 === "number";
+
+  if (hasPricing) {
+    return {
+      ...vehicle,
+      pricePerDay: vehicle.pricePerDay ?? vehicle.pricing.hours24,
+    };
+  }
+
+  const dayRate = vehicle.pricePerDay ?? vehicle.pricing?.hours24 ?? 0;
+  const pricing: VehiclePricing = {
+    hours6: Math.round(dayRate * 0.45),
+    hours12: Math.round(dayRate * 0.65),
+    hours24: dayRate,
+  };
+
+  return { ...vehicle, pricing, pricePerDay: dayRate };
+}
 
 export function filterVehicles(vehicles: Vehicle[], filters: VehicleFilters): Vehicle[] {
   return vehicles.filter((v) => {
+    if (filters.fleetOnly && !v.isFleetAsset) return false;
+
     if (filters.search) {
       const q = filters.search.toLowerCase();
       const match =
@@ -28,11 +55,12 @@ export function filterVehicles(vehicles: Vehicle[], filters: VehicleFilters): Ve
 
 export const defaultFilters: VehicleFilters = {
   search: "",
-  type: "all",
+  type: "car",
   brand: "All Brands",
   transmission: "all",
   fuelType: "all",
   minPrice: 0,
-  maxPrice: 10000,
+  maxPrice: 5000,
   location: "All Locations",
+  fleetOnly: false,
 };

@@ -11,7 +11,7 @@ const KEYS = {
   dataVersion: "dsgoo_data_version",
 } as const;
 
-export const DATA_VERSION = 2;
+export const DATA_VERSION = 7;
 
 function read<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;

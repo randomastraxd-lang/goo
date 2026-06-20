@@ -1,6 +1,6 @@
 # DS GOO – Car & Bike Rental
 
-Premium car & bike rental marketplace for Dhemaji, Assam. Built with Next.js 16, React 19, and Tailwind CSS.
+Premium car & bike rental marketplace for Assam. Built with Next.js 16, React 19, and Tailwind CSS.
 
 ## Development
 

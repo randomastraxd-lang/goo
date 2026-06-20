@@ -19,7 +19,7 @@ const offers = [
     icon: Gift,
     badge: "FREE DAY",
     title: "Bike Bonanza",
-    description: "Rent a bike for 3 days, get the 4th day free. Explore Dhemaji on two wheels.",
+    description: "Rent a bike for 3 days, get the 4th day free. Explore Assam on two wheels.",
     code: "BIKE3PLUS1",
     gradient: "from-sky-500 to-cyan-500",
   },

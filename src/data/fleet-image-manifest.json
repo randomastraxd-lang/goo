@@ -1,0 +1,59 @@
+{
+  "alto": [
+    "/vehicles/alto/1.jpg",
+    "/vehicles/alto/2.jpg"
+  ],
+  "eon": [
+    "/vehicles/eon/1.jpg",
+    "/vehicles/eon/2.jpg"
+  ],
+  "i10": [
+    "/vehicles/i10/1.jpg",
+    "/vehicles/i10/2.jpg"
+  ],
+  "swift": [
+    "/vehicles/swift/1.jpg",
+    "/vehicles/swift/2.jpg"
+  ],
+  "magnite": [
+    "/vehicles/magnite/1.png",
+    "/vehicles/magnite/2.png"
+  ],
+  "fronx": [
+    "/vehicles/fronx/1.jpg",
+    "/vehicles/fronx/2.jpg"
+  ],
+  "scorpio": [
+    "/vehicles/scorpio/1.webp"
+  ],
+  "thar": [
+    "/vehicles/thar/1.webp"
+  ],
+  "bolero-neo": [
+    "/vehicles/bolero-neo/1.webp"
+  ],
+  "bolero-classic": [
+    "/vehicles/bolero-classic/1.webp"
+  ],
+  "innova": [
+    "/vehicles/innova/1.webp"
+  ],
+  "hunter": [
+    "/vehicles/hunter/1.png",
+    "/vehicles/hunter/2.png"
+  ],
+  "r15": [
+    "/vehicles/r15/1.jpg"
+  ],
+  "pulsar": [
+    "/vehicles/pulsar/1.jpg",
+    "/vehicles/pulsar/2.jpg"
+  ],
+  "apache": [
+    "/vehicles/apache/1.jpg",
+    "/vehicles/apache/2.jpg"
+  ],
+  "duke": [
+    "/vehicles/duke/1.jpg"
+  ]
+}

@@ -17,8 +17,8 @@ export function Testimonials() {
         <div className="mb-14 flex flex-col items-center gap-6 md:flex-row md:justify-between">
           <SectionHeading
             eyebrow="Customer Reviews"
-            title="Loved by Dhemaji Locals"
-            description="Real stories from renters and owners across Upper Assam."
+            title="Loved by Assam Renters"
+            description="Real stories from renters and owners across the state."
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
