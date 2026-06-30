@@ -2,8 +2,8 @@ import type { Vehicle, VehiclePricing } from "@/types";
 import { getCatalogImages } from "@/data/vehicle-image-catalog";
 import { locations } from "@/data/assam-districts";
 
-export const FLEET_OWNER_ID = "fleet-dsgoo";
-export const FLEET_OWNER_NAME = "DS GOO";
+export const FLEET_OWNER_ID = "fleet-rentgo";
+export const FLEET_OWNER_NAME = "Rent Go";
 
 export interface FleetTemplate {
   fleetSlug: string;
@@ -231,7 +231,7 @@ function buildFleetVehicle(template: FleetTemplate, unitIndex = 1): Vehicle {
   };
 }
 
-/** Canonical DS GOO company-owned fleet (11 vehicles) */
+/** Canonical Rent Go company-owned fleet (11 vehicles) */
 export function buildOfficialFleet(): Vehicle[] {
   const vehicles: Vehicle[] = [];
   for (const template of officialFleetTemplates) {

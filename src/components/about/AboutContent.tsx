@@ -26,7 +26,7 @@ import { getHeroImageForModel } from "@/data/vehicle-image-catalog";
 
 const timeline = [
   { year: "2023", title: "The Idea", description: "Founded in Dhemaji with a vision to solve transportation gaps across Assam." },
-  { year: "2024", title: "Platform Launch", description: "DS GOO marketplace goes live with verified vehicles across Upper Assam." },
+  { year: "2024", title: "Platform Launch", description: "Rent Go marketplace goes live with verified vehicles across Upper Assam." },
   { year: "2024", title: "500+ Rentals", description: "Crossed 500 successful rentals across multiple Assam districts." },
   { year: "2025", title: "Statewide Expansion", description: "Expanded coverage to all 34 districts of Assam with growing owner network." },
 ];
@@ -84,7 +84,7 @@ export function AboutContent() {
             className="max-w-3xl"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-blue-600">
-              About DS GOO
+              About Rent Go
             </span>
             <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
               Driving Change Across{" "}
@@ -93,7 +93,7 @@ export function AboutContent() {
               </span>
             </h1>
             <p className="mt-6 text-lg text-slate-600 leading-relaxed">
-              DS GOO is Assam&apos;s technology-driven car and bike rental marketplace,
+              Rent Go is Assam&apos;s technology-driven car and bike rental marketplace,
               connecting vehicle owners with renters across all 34 districts of the state.
             </p>
           </motion.div>
@@ -108,7 +108,7 @@ export function AboutContent() {
               <SectionHeading
                 eyebrow="Our Story"
                 title="Born in Assam, Built for the Northeast"
-                description="We saw families struggling to find reliable transport for hospital visits, students commuting to college, and tourists exploring tribal heritage. DS GOO was born to bridge that gap."
+                description="We saw families struggling to find reliable transport for hospital visits, students commuting to college, and tourists exploring tribal heritage. Rent Go was born to bridge that gap."
               />
               <p className="mt-6 text-slate-600 leading-relaxed">
                 What started as a simple idea — let locals rent out their idle vehicles — has grown
@@ -146,7 +146,7 @@ export function AboutContent() {
           <SectionHeading
             eyebrow="Our Journey"
             title="Company Timeline"
-            description="From a local idea to a growing platform — here's how DS GOO evolved."
+            description="From a local idea to a growing platform — here's how Rent Go evolved."
             align="center"
             className="mb-14"
           />
@@ -178,7 +178,7 @@ export function AboutContent() {
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <SectionHeading
             eyebrow="Our Team"
-            title="The People Behind DS GOO"
+            title="The People Behind Rent Go"
             description="A passionate team dedicated to transforming mobility across Assam."
             align="center"
             className="mb-14"
@@ -208,7 +208,7 @@ export function AboutContent() {
           <SectionHeading
             eyebrow="Trust & Safety"
             title="Your Security Is Our Priority"
-            description="Every rental on DS GOO is backed by rigorous verification and local support."
+            description="Every rental on Rent Go is backed by rigorous verification and local support."
             align="center"
             className="mb-14"
           />
@@ -329,7 +329,7 @@ export function AboutContent() {
                 {[
                   { icon: MapPin, text: "Dhemaji, Assam 787057 · Serving All Assam" },
                   { icon: Phone, text: "+91 98765 43210", href: "tel:+919876543210" },
-                  { icon: Mail, text: "hello@dsgoo.in", href: "mailto:hello@dsgoo.in" },
+                  { icon: Mail, text: "hello@rentgo.in", href: "mailto:hello@rentgo.in" },
                   { icon: Clock, text: "24/7 Support via WhatsApp & Phone" },
                 ].map((item) => (
                   <div key={item.text} className="flex items-center gap-4">
@@ -367,7 +367,7 @@ export function AboutContent() {
                 Start Your Journey Today
               </h2>
               <p className="mx-auto mt-4 max-w-lg text-slate-600">
-                Whether you need a ride or want to earn from your vehicle — DS GOO makes it simple,
+                Whether you need a ride or want to earn from your vehicle — Rent Go makes it simple,
                 safe, and local.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">

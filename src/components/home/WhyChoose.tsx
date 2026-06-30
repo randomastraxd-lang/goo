@@ -57,7 +57,7 @@ export function WhyChoose() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-50/30 to-transparent pointer-events-none" />
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
-          eyebrow="Why DS GOO"
+          eyebrow="Why Rent Go"
           title="Built for Assam, Designed for You"
           description="The premium rental experience Northeast India deserves — statewide coverage with modern technology."
           align="center"

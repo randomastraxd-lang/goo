@@ -43,8 +43,8 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 const seedUsers: User[] = [
   {
     id: "admin-1",
-    name: "DS GOO Admin",
-    email: "admin@dsgoo.in",
+    name: "Rent Go Admin",
+    email: "admin@rentgo.in",
     phone: "9876543210",
     password: "admin123",
     role: "admin",
@@ -235,7 +235,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const deleteVehicle = useCallback((id: string) => {
     const target = storage.getVehicles().find((v) => v.id === id);
     if (target && isFleetVehicle(target)) {
-      return { success: false, error: "DS GOO fleet vehicles cannot be deleted." };
+      return { success: false, error: "Rent Go fleet vehicles cannot be deleted." };
     }
     const updated = storage.getVehicles().filter((v) => v.id !== id);
     const synced = persistVehicles(updated);

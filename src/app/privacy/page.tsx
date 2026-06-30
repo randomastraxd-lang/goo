@@ -39,8 +39,8 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-semibold text-slate-900">Contact</h2>
             <p className="mt-2">
               For privacy-related inquiries, contact us at{" "}
-              <a href="mailto:privacy@dsgoo.in" className="text-blue-600 hover:underline">
-                privacy@dsgoo.in
+              <a href="mailto:privacy@rentgo.in" className="text-blue-600 hover:underline">
+                privacy@rentgo.in
               </a>
             </p>
           </section>

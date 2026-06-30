@@ -37,7 +37,7 @@ export function VehicleCard({ vehicle, index = 0 }: VehicleCardProps) {
               {vehicle.isFleetAsset && (
                 <Badge variant="info" className="gap-1">
                   <Building2 className="h-3 w-3" />
-                  DS GOO Fleet
+                  Rent Go Fleet
                 </Badge>
               )}
               {vehicle.available && <Badge variant="success">Available</Badge>}
@@ -91,7 +91,7 @@ export function VehicleCard({ vehicle, index = 0 }: VehicleCardProps) {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-slate-700 truncate">
-                  {vehicle.isFleetAsset ? "DS GOO Official Fleet" : vehicle.ownerName}
+                  {vehicle.isFleetAsset ? "Rent Go Official Fleet" : vehicle.ownerName}
                 </p>
               </div>
               {vehicle.ownerVerified && (

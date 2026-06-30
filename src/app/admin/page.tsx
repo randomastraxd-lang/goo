@@ -61,7 +61,7 @@ export default function AdminPage() {
             <Shield className="h-8 w-8 text-blue-600" />
             <div>
               <h1 className="font-display text-3xl font-bold text-slate-900">Admin Panel</h1>
-              <p className="text-slate-500">DS GOO Platform Management</p>
+              <p className="text-slate-500">Rent Go Platform Management</p>
             </div>
           </div>
           <Button variant="secondary" onClick={handleSyncFleet} className="gap-2">
@@ -77,7 +77,7 @@ export default function AdminPage() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
         {[
           { icon: Users, label: "Total Users", value: users.length },
-          { icon: Building2, label: "DS GOO Fleet", value: fleetVehicles.length },
+          { icon: Building2, label: "Rent Go Fleet", value: fleetVehicles.length },
           { icon: Calendar, label: "Total Bookings", value: bookings.length },
           { icon: IndianRupee, label: "Platform Revenue", value: formatCurrency(totalRevenue) },
         ].map((stat) => (
@@ -89,13 +89,13 @@ export default function AdminPage() {
         ))}
       </div>
 
-      {/* DS GOO Fleet Section */}
+      {/* Rent Go Fleet Section */}
       <GlassCard className="mb-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Building2 className="h-6 w-6 text-blue-600" />
             <div>
-              <h2 className="text-xl font-bold text-slate-900">DS GOO Official Fleet</h2>
+              <h2 className="text-xl font-bold text-slate-900">Rent Go Official Fleet</h2>
               <p className="text-sm text-slate-500">
                 Company-owned vehicles — protected from deletion, synced from master catalog
               </p>
@@ -182,7 +182,7 @@ export default function AdminPage() {
         <GlassCard className="lg:col-span-2">
           <h2 className="text-lg font-semibold text-slate-900 mb-4">User Management</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full min-w-[600px] text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-left text-slate-500">
                   <th className="pb-3 pr-4">Name</th>

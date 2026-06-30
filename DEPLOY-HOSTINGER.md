@@ -1,4 +1,4 @@
-# Deploy DS GOO on Hostinger
+# Deploy Rent Go on Hostinger
 
 This app is a **Next.js 16** project. Hostinger runs it as a **Node.js Web App** (Business or Cloud plan required).
 
@@ -10,13 +10,13 @@ This app is a **Next.js 16** project. Hostinger runs it as a **Node.js Web App**
 npm run zip:hostinger
 ```
 
-This creates **`dsgoo-hostinger.zip`** in the project root (excludes `node_modules`, `.next`, `.git`, and `.env` files).
+This creates **`rentgo-hostinger.zip`** in the project root (excludes `node_modules`, `.next`, `.git`, and `.env` files).
 
 ### 2. Upload in Hostinger hPanel
 
 1. Log in to [hPanel](https://hpanel.hostinger.com)
 2. Go to **Websites** → **Add Website** → **Node.js Web App**
-3. Choose **ZIP file upload** and select `dsgoo-hostinger.zip`
+3. Choose **ZIP file upload** and select `rentgo-hostinger.zip`
 4. Use these build settings when prompted:
 
 | Setting | Value |
@@ -121,7 +121,7 @@ If you use a Hostinger VPS instead of Node.js Web Apps:
 ```bash
 npm ci
 npm run build
-pm2 start npm --name "dsgoo" -- start
+pm2 start npm --name "rentgo" -- start
 pm2 save
 ```
 

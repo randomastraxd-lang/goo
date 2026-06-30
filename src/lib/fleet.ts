@@ -25,7 +25,7 @@ function mergeFleetVehicle(canonical: Vehicle, stored?: Vehicle): Vehicle {
 }
 
 /**
- * Sync official DS GOO fleet into storage.
+ * Sync official Rent Go fleet into storage.
  * Fleet assets are always restored from canonical data; user-listed vehicles are kept.
  * Fleet vehicles cannot be removed by this sync.
  */

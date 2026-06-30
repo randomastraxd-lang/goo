@@ -5,7 +5,7 @@ export const testimonials = [
     location: "Dhemaji",
     avatar: "AS",
     rating: 5,
-    text: "Rented a Swift for our family trip to Kaziranga. Booking was seamless, and the car was spotless. DS GOO is a game-changer for Assam!",
+    text: "Rented a Swift for our family trip to Kaziranga. Booking was seamless, and the car was spotless. Rent Go is a game-changer for Assam!",
     vehicle: "Maruti Suzuki Swift",
   },
   {
@@ -14,7 +14,7 @@ export const testimonials = [
     location: "Jorhat",
     avatar: "JB",
     rating: 5,
-    text: "Listed my i10 on DS GOO and earned ₹18,000 in two months. The owner dashboard makes everything easy — bookings, earnings, availability.",
+    text: "Listed my i10 on Rent Go and earned ₹18,000 in two months. The owner dashboard makes everything easy — bookings, earnings, availability.",
     vehicle: "Hyundai i10 (Owner)",
   },
   {

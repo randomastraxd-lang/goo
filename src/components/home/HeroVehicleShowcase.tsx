@@ -19,7 +19,7 @@ function ShowcaseCard({ vehicle }: { vehicle: Vehicle }) {
   return (
     <Link
       href={`/vehicle/${vehicle.id}`}
-      className="group relative flex w-[260px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/70 bg-white/55 shadow-lg shadow-blue-500/8 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-200/80 hover:bg-white/75 hover:shadow-xl hover:shadow-blue-500/15 sm:w-[280px]"
+      className="group relative flex w-[260px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/60 shadow-lg shadow-blue-500/5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-300/80 hover:bg-white/90 hover:shadow-[0_8px_30px_rgba(37,99,235,0.2)] sm:w-[280px]"
     >
       <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-400/20 blur-2xl transition-opacity group-hover:opacity-100 opacity-60" />
 
@@ -125,8 +125,8 @@ export function HeroVehicleShowcase() {
       </div>
 
       <div className="relative -mx-4 md:-mx-6">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-blue-50/90 to-transparent sm:w-20" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-sky-50/90 to-transparent sm:w-20" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-slate-50 via-slate-50/80 to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-slate-50 via-slate-50/80 to-transparent sm:w-24" />
 
         {loading ? (
           <div className="px-4 md:px-6">

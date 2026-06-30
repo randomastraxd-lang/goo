@@ -45,7 +45,7 @@ function LoginForm() {
             <Car className="h-7 w-7 text-white" />
           </div>
           <h1 className="font-display text-2xl font-bold text-slate-900">Welcome Back</h1>
-          <p className="mt-1 text-slate-500">Sign in to your DS GOO account</p>
+          <p className="mt-1 text-slate-500">Sign in to your Rent Go account</p>
         </div>
 
         <GlassCard>
@@ -73,7 +73,7 @@ function LoginForm() {
 
           <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-400">
             <p className="font-medium text-slate-600 mb-2">Demo Accounts:</p>
-            <p>Admin: admin@dsgoo.in / admin123</p>
+            <p>Admin: admin@rentgo.in / admin123</p>
             <p>Owner: rajen@example.com / owner123</p>
             <p>Customer: ankur@example.com / customer123</p>
           </div>

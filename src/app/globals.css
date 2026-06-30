@@ -56,28 +56,16 @@ body {
   }
 }
 
-@media (min-width: 768px) {
-  .hero-showcase-scroll {
-    overflow: hidden;
-  }
-
-  .hero-showcase-track {
-    animation: hero-showcase-scroll calc(var(--showcase-count, 6) * 5s) linear infinite;
-    will-change: transform;
-  }
-
-  .hero-showcase-scroll:hover .hero-showcase-track {
-    animation-play-state: paused;
-  }
+.hero-showcase-scroll {
+  overflow: hidden;
 }
 
-@media (max-width: 767px) {
-  .hero-showcase-scroll {
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
+.hero-showcase-track {
+  animation: hero-showcase-scroll calc(var(--showcase-count, 6) * 5s) linear infinite;
+  will-change: transform;
+}
 
-  .hero-showcase-scroll::-webkit-scrollbar {
-    display: none;
-  }
+.hero-showcase-scroll:hover .hero-showcase-track,
+.hero-showcase-scroll:active .hero-showcase-track {
+  animation-play-state: paused;
 }

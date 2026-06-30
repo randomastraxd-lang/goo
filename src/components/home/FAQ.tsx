@@ -17,7 +17,7 @@ export function FAQ() {
         <SectionHeading
           eyebrow="FAQ"
           title="Common Questions"
-          description="Everything you need to know about renting with DS GOO."
+          description="Everything you need to know about renting with Rent Go."
           align="center"
           className="mb-12"
         />

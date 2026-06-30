@@ -44,7 +44,7 @@ export function MarketplaceContent() {
           Vehicle Marketplace
         </h1>
         <p className="mt-2 text-slate-500">
-          Browse {fleet.length} official DS GOO fleet cars across Assam
+          Browse {fleet.length} official Rent Go fleet cars across Assam
         </p>
       </motion.div>
 

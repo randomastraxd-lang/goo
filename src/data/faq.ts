@@ -1,6 +1,6 @@
 export const faqs = [
   {
-    question: "How does booking work on DS GOO?",
+    question: "How does booking work on Rent Go?",
     answer:
       "Browse vehicles on our marketplace, select your dates, enter your details, and choose a payment method. You'll receive instant confirmation with a unique booking ID. Pick up your vehicle from the owner's location anywhere across Assam.",
   },
@@ -10,7 +10,7 @@ export const faqs = [
       "We support UPI QR code payments for instant digital transactions and Cash on Delivery (COD) for those who prefer paying at pickup. All payments are processed securely with booking confirmation.",
   },
   {
-    question: "How do vehicle owners earn on DS GOO?",
+    question: "How do vehicle owners earn on Rent Go?",
     answer:
       "List your car or bike for free, set your daily rental price, and manage availability through your owner dashboard. You receive earnings directly after each completed booking. Track everything in real-time from your earnings overview.",
   },

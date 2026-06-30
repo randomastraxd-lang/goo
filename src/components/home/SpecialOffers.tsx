@@ -27,7 +27,7 @@ const offers = [
     icon: Clock,
     badge: "₹500 OFF",
     title: "First Ride Special",
-    description: "New to DS GOO? Get ₹500 off your first booking. Register and book today.",
+    description: "New to Rent Go? Get ₹500 off your first booking. Register and book today.",
     code: "FIRST500",
     gradient: "from-violet-500 to-purple-600",
   },

@@ -3,12 +3,12 @@
 import type { Booking, User, Vehicle } from "@/types";
 
 const KEYS = {
-  users: "dsgoo_users",
-  vehicles: "dsgoo_vehicles",
-  bookings: "dsgoo_bookings",
-  session: "dsgoo_session",
-  initialized: "dsgoo_initialized",
-  dataVersion: "dsgoo_data_version",
+  users: "rentgo_users",
+  vehicles: "rentgo_vehicles",
+  bookings: "rentgo_bookings",
+  session: "rentgo_session",
+  initialized: "rentgo_initialized",
+  dataVersion: "rentgo_data_version",
 } as const;
 
 export const DATA_VERSION = 7;

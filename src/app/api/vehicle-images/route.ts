@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getModelImages } from "@/lib/vehicle-images";
 import { vehicleImageCatalog } from "@/data/vehicle-image-catalog";
 
-const UA = "DSGOO-Rental/1.0 (contact: hello@dsgoo.in)";
+const UA = "RENTGO-Rental/1.0 (contact: hello@rentgo.in)";
 
 async function fetchFromWikimedia(brand: string, model: string): Promise<string[]> {
   const query = `${brand} ${model} India`;

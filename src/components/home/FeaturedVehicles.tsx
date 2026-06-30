@@ -19,9 +19,9 @@ export function FeaturedVehicles() {
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
         <div className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="DS GOO Official Fleet"
+            eyebrow="Rent Go Official Fleet"
             title="Company-Owned Premium Cars"
-            description="All vehicles below are owned and maintained directly by DS GOO — verified, insured, and ready to book across Assam."
+            description="All vehicles below are owned and maintained directly by Rent Go — verified, insured, and ready to book across Assam."
           />
           <Link href="/marketplace">
             <Button variant="outline" className="group shrink-0">

@@ -22,19 +22,19 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DS GOO – Car & Bike Rental | Assam",
+    default: "Rent Go – Car & Bike Rental | Assam",
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
   keywords: [
     "car rental Assam",
     "bike rental Assam",
-    "DS GOO",
+    "Rent Go",
     "vehicle rental Assam",
     "self drive cars Assam",
   ],
   openGraph: {
-    title: "DS GOO – Car & Bike Rental",
+    title: "Rent Go – Car & Bike Rental",
     description: "Rent Cars & Bikes or Earn by Listing Your Vehicle across Assam",
     locale: "en_IN",
     type: "website",
@@ -48,10 +48,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${outfit.variable} ${dmSans.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
         <AuthProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 overflow-x-hidden w-full">{children}</main>
           <Footer />
           <WhatsAppButton />
         </AuthProvider>

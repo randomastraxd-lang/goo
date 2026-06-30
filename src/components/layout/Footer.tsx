@@ -3,7 +3,7 @@ import { Car, Mail, Phone, MapPin, Share2, Globe, MessageCircle } from "lucide-r
 
 const footerLinks = {
   company: [
-    { label: "About DS GOO", href: "/about" },
+    { label: "About Rent Go", href: "/about" },
     { label: "Marketplace", href: "/marketplace" },
     { label: "List Your Vehicle", href: "/dashboard/owner/add-vehicle" },
     { label: "Contact", href: "/about#contact" },
@@ -31,7 +31,7 @@ export function Footer() {
                 <Car className="h-5 w-5 text-white" />
               </div>
               <div>
-                <span className="text-lg font-bold text-slate-900">DS GOO</span>
+                <span className="text-lg font-bold text-slate-900">Rent Go</span>
                 <span className="block text-xs text-blue-600">Assam, India</span>
               </div>
             </Link>
@@ -106,8 +106,8 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-blue-600" />
-                <a href="mailto:hello@dsgoo.in" className="hover:text-blue-600">
-                  hello@dsgoo.in
+                <a href="mailto:hello@rentgo.in" className="hover:text-blue-600">
+                  hello@rentgo.in
                 </a>
               </li>
             </ul>
@@ -131,7 +131,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 md:flex-row">
           <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} DS GOO – Car & Bike Rental. Proudly serving all of Assam.
+            © {new Date().getFullYear()} Rent Go – Car & Bike Rental. Proudly serving all of Assam.
           </p>
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />

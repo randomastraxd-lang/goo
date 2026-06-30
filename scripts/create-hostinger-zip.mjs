@@ -1,5 +1,5 @@
 /**
- * Creates dsgoo-hostinger.zip for Hostinger "Upload ZIP" deployment.
+ * Creates rentgo-hostinger.zip for Hostinger "Upload ZIP" deployment.
  * Excludes node_modules, .next, .git, and local env files.
  *
  * Usage: npm run zip:hostinger
@@ -9,14 +9,14 @@ import { existsSync, unlinkSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const output = resolve(root, "dsgoo-hostinger.zip");
+const output = resolve(root, "rentgo-hostinger.zip");
 
 const excludes = [
   "node_modules",
   ".next",
   "out",
   ".git",
-  "dsgoo-hostinger.zip",
+  "rentgo-hostinger.zip",
   ".env",
   ".env.local",
   ".env.production",

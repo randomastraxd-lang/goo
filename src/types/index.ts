@@ -52,7 +52,7 @@ export interface Vehicle {
   reviewCount: number;
   available: boolean;
   featured: boolean;
-  /** Company-owned DS GOO fleet — cannot be deleted */
+  /** Company-owned Rent Go fleet — cannot be deleted */
   isFleetAsset: boolean;
   unavailableDates: string[];
   createdAt: string;

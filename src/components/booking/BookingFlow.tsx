@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   Building2,
   Clock,
+  Download,
 } from "lucide-react";
 import type { Vehicle, PaymentMethod, RentalDuration } from "@/types";
 import { useAuth } from "@/lib/auth";
@@ -141,7 +142,7 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
                   <Clock className="h-5 w-5 text-blue-600" />
                   Choose Rental Plan
                 </h2>
-                <p className="text-sm text-slate-500 mb-6">Official DS GOO pricing — select duration and pickup date.</p>
+                <p className="text-sm text-slate-500 mb-6">Official Rent Go pricing — select duration and pickup date.</p>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   {durationOptions.map((opt) => (
@@ -256,11 +257,41 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
 
                 {paymentMethod === "upi" && (
                   <div className="mt-6 flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6">
-                    <div className="flex h-48 w-48 items-center justify-center rounded-xl bg-slate-100">
-                      <QrCode className="h-32 w-32 text-slate-800" />
+                    <div className="relative flex h-48 w-48 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-2 border border-slate-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img 
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi://pay?pa=YB9Y0G7L3W0Y387595&pn=DS%20GOO&am=${totalAmount}&cu=INR`}
+                        alt="UPI Payment QR Code"
+                        className="h-full w-full object-contain mix-blend-multiply"
+                        crossOrigin="anonymous"
+                      />
                     </div>
-                    <p className="mt-3 text-sm font-medium text-slate-700">UPI: dsgoo@paytm</p>
-                    <p className="text-xs text-slate-500">Scan to pay {formatCurrency(totalAmount)}</p>
+                    <p className="mt-4 text-sm font-bold text-slate-800">UPI ID: YB9Y0G7L3W0Y387595</p>
+                    <p className="text-xs text-slate-500 mb-5">Scan with BharatPe, GPay, Paytm, or PhonePe</p>
+
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={async () => {
+                        try {
+                          const response = await fetch(`https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=upi://pay?pa=YB9Y0G7L3W0Y387595&pn=DS%20GOO&am=${totalAmount}&cu=INR`);
+                          const blob = await response.blob();
+                          const url = window.URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = `RENT-GO-Payment-Rs${totalAmount}.png`;
+                          document.body.appendChild(a);
+                          a.click();
+                          window.URL.revokeObjectURL(url);
+                          document.body.removeChild(a);
+                        } catch (error) {
+                          console.error('Error downloading QR code:', error);
+                          alert('Failed to download QR code. Please take a screenshot instead.');
+                        }
+                      }}
+                    >
+                      <Download className="mr-2 h-4 w-4" /> Download QR Code
+                    </Button>
                   </div>
                 )}
 
@@ -317,7 +348,7 @@ export function BookingFlow({ vehicle }: BookingFlowProps) {
             <p className="text-sm text-slate-500">{vehicle.location}</p>
             {vehicle.isFleetAsset && (
               <Badge variant="info" className="mt-2 gap-1">
-                <Building2 className="h-3 w-3" /> DS GOO Fleet
+                <Building2 className="h-3 w-3" /> Rent Go Fleet
               </Badge>
             )}
             <VehiclePricingTable
@@ -360,7 +391,7 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
           <div className="flex flex-wrap gap-2 mb-4">
             {vehicle.isFleetAsset && (
               <Badge variant="info" className="gap-1">
-                <Building2 className="h-3 w-3" /> DS GOO Official Fleet
+                <Building2 className="h-3 w-3" /> Rent Go Official Fleet
               </Badge>
             )}
             {vehicle.available && <Badge variant="success">Available</Badge>}
@@ -423,7 +454,7 @@ export function VehicleDetail({ vehicle }: { vehicle: Vehicle }) {
             </div>
             <div>
               <p className="font-semibold text-slate-900">
-                {vehicle.isFleetAsset ? "DS GOO — Company Owned" : vehicle.ownerName}
+                {vehicle.isFleetAsset ? "Rent Go — Company Owned" : vehicle.ownerName}
               </p>
               <p className="text-sm text-slate-400">
                 {vehicle.isFleetAsset ? "Official fleet vehicle" : "Vehicle Owner"}

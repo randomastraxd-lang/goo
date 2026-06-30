@@ -36,7 +36,7 @@ export function Navbar() {
             <Car className="h-5 w-5 text-white" />
           </div>
           <div className="hidden sm:block">
-            <span className="text-lg font-bold tracking-tight text-slate-900">DS GOO</span>
+            <span className="text-lg font-bold tracking-tight text-slate-900">Rent Go</span>
             <span className="block text-[10px] font-medium uppercase tracking-widest text-blue-600/80">
               Car & Bike Rental
             </span>

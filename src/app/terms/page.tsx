@@ -15,7 +15,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-semibold text-slate-900">1. Acceptance of Terms</h2>
             <p className="mt-2">
-              By using DS GOO&apos;s platform, you agree to these terms. DS GOO acts as a
+              By using Rent Go&apos;s platform, you agree to these terms. Rent Go acts as a
               marketplace connecting vehicle owners and renters across Assam.
             </p>
           </section>
@@ -23,7 +23,7 @@ export default function TermsPage() {
             <h2 className="text-lg font-semibold text-slate-900">2. Rental Agreement</h2>
             <p className="mt-2">
               Each booking constitutes a rental agreement between the vehicle owner and renter.
-              DS GOO facilitates the connection but is not a party to the rental contract.
+              Rent Go facilitates the connection but is not a party to the rental contract.
             </p>
           </section>
           <section>

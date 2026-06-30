@@ -18,20 +18,24 @@ const trustPoints = [
 export function Hero() {
   return (
     <section className="relative min-h-[100svh] overflow-hidden pt-24 pb-20">
-      {/* Background layers */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-sky-50" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(59,130,246,0.15),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_80%,rgba(14,165,233,0.1),transparent_45%)]" />
+      {/* Animated Background Layers */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-slate-50" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]" />
         <motion.div
-          className="absolute top-20 right-[10%] h-72 w-72 rounded-full bg-blue-200/30 blur-3xl"
-          animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.6, 0.4] }}
-          transition={{ duration: 8, repeat: Infinity }}
+          className="absolute -top-20 -right-20 h-[500px] w-[500px] rounded-full bg-blue-400/20 blur-[100px]"
+          animate={{ x: [0, -30, 0], y: [0, 40, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute bottom-10 left-[5%] h-64 w-64 rounded-full bg-sky-200/40 blur-3xl"
-          animate={{ scale: [1.1, 1, 1.1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 10, repeat: Infinity }}
+          className="absolute -bottom-32 -left-20 h-[600px] w-[600px] rounded-full bg-sky-300/20 blur-[100px]"
+          animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute top-1/2 left-1/4 h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-indigo-300/15 blur-[100px]"
+          animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
@@ -43,13 +47,13 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/70 px-4 py-2 text-sm font-medium text-blue-700 shadow-sm backdrop-blur-md"
+              className="mb-8 inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-blue-200/60 bg-white/80 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-blue-800 shadow-[0_0_20px_rgba(37,99,235,0.1)] backdrop-blur-md"
             >
-              <Sparkles className="h-4 w-4 text-blue-500" />
-              Premium Rentals · All Assam
-              <span className="flex items-center gap-0.5 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-700">
-                <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                4.8
+              <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-600 animate-pulse shrink-0" />
+              <span className="truncate">Northeast&apos;s #1 Rated</span>
+              <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-amber-100 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs text-amber-800 ml-0.5 sm:ml-1">
+                <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-500 text-amber-500" />
+                4.9
               </span>
             </motion.div>
 
@@ -57,18 +61,18 @@ export function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl xl:text-6xl"
+              className="font-display text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-slate-900 md:text-6xl xl:text-7xl"
             >
               Drive Your{" "}
-              <span className="relative">
-                <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 bg-clip-text text-transparent">
+              <span className="relative inline-block">
+                <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400 bg-clip-text text-transparent drop-shadow-sm">
                   Adventure
                 </span>
                 <motion.span
-                  className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-gradient-to-r from-blue-500 to-sky-400"
+                  className="absolute -bottom-1 sm:-bottom-2 left-0 h-1 sm:h-1.5 w-full rounded-full bg-gradient-to-r from-blue-500 to-sky-400"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ delay: 0.8, duration: 0.6 }}
+                  transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
                 />
               </span>
               <br />

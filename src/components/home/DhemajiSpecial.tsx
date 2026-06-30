@@ -68,7 +68,7 @@ export function AssamCoverage() {
               Proudly Serving All of Assam
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
-              From the Brahmaputra plains to the Barak Valley and hill districts, DS GOO understands
+              From the Brahmaputra plains to the Barak Valley and hill districts, Rent Go understands
               transportation needs across the state. Whether you&apos;re a tourist exploring Kaziranga,
               a student heading to college, or a family visiting relatives — we&apos;ve got the right
               vehicle for every journey.
